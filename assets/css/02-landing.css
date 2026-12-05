@@ -230,3 +230,5 @@
  .step:not(:last-child)::after{right:auto;left:38px;top:auto;bottom:-20px;transform:rotate(135deg)}
  @keyframes ndg{50%{translate:0 4px}}}
 #cara.pinm .scw{height:min(330px,37vh)}
+.hero .wrap{position:relative;z-index:3}
+.chk{opacity:1;color:#fff;font-weight:600}
