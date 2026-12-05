@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetPark Bridge · Panel gerbang</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/00-brand.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:var(--gp-font);background:#f5f7fc;color:var(--gp-ink)}
+header{background:linear-gradient(135deg,var(--gp-blue),var(--gp-navy));color:#fff;padding:16px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .logo{display:flex;align-items:center;gap:10px;font-size:20px}
+header .gpw b{color:var(--gp-yellow)}
+header .gpm{box-shadow:0 0 0 2px rgb(255 255 255/.4)}
+header .st{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgb(255 255 255/.14)}
+.chip.ok{background:var(--gp-go)}.chip.bad{background:var(--gp-wait);color:#1a1400}
+.gp-stripe{height:8px}
+main{max-width:1100px;margin:0 auto;padding:20px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr))}
+.card{background:#fff;border:1px solid #e3e8f3;border-radius:var(--gp-r-lg);padding:18px;display:grid;gap:14px;align-content:start}
+.card h2{margin:0;font-size:20px;display:flex;align-items:center;gap:10px}
+.tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:#eef3ff;color:var(--gp-blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px}.kv span{color:#53607a}
+.plate{font:800 18px var(--gp-mono);background:#fff;border:3px solid #111;border-radius:8px;padding:2px 10px;letter-spacing:.05em}
+button{font:inherit;font-weight:700;font-size:14px;border:0;border-radius:12px;padding:10px 14px;cursor:pointer;background:#eef3ff;color:var(--gp-blue)}
+button.pri{background:var(--gp-blue);color:#fff}button.warn{background:var(--gp-stop);color:#fff}button.y{background:var(--gp-yellow);color:#1a1400}
+input,select{font:inherit;font-size:14px;padding:9px 10px;border:1px solid #d5dcea;border-radius:10px;background:#fff}
+input.pl{font-family:var(--gp-mono);font-weight:700;width:140px;text-transform:uppercase}
+iframe{width:100%;aspect-ratio:16/10;border:0;border-radius:14px;background:var(--gp-navy)}
+small{color:#53607a}
+#log{grid-column:1/-1;font:12px/1.6 var(--gp-mono);background:var(--gp-asphalt);color:#c9d4ee;border-radius:var(--gp-r-lg);padding:14px;max-height:260px;overflow:auto;white-space:pre-wrap}
+.tok{display:flex;gap:8px;align-items:center;margin-left:8px}.tok input{width:200px;padding:6px 10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gp-mark" viewBox="0 0 64 64"><defs><clipPath id="gpmc"><rect width="64" height="64" rx="16"/></clipPath><pattern id="gpms" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#ffc21a"/><rect x="6" width="6" height="12" fill="#111111"/></pattern></defs><g clip-path="url(#gpmc)"><rect width="64" height="64" fill="#1450ff"/><rect y="53" width="64" height="11" fill="url(#gpms)"/></g><path fill="#ffffff" fill-rule="evenodd" d="M18 12h15.5a12.5 12.5 0 0 1 0 25H27v11h-9V12zm9 8v9h6a4.5 4.5 0 0 0 0-9z"/><circle cx="48.5" cy="15" r="3.4" fill="#ffc21a"/></symbol></svg>
+<header>
+  <div class="logo"><svg class="gpm" aria-hidden="true"><use href="#gp-mark"/></svg><span class="gpw">Get<b>Park</b></span> <small style="color:#fff;opacity:.75">Bridge</small></div>
+  <div class="tok"><input id="tok" type="password" placeholder="Token admin" aria-label="Token admin"></div>
+  <div class="st" id="st"></div>
+</header>
+<div class="gp-stripe"></div>
+<main id="gates"></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let TOK='';try{TOK=localStorage.getItem('gp_bridge_tok')||''}catch(_){}
+$('#tok').value=TOK;$('#tok').onchange=e=>{TOK=e.target.value;try{localStorage.setItem('gp_bridge_tok',TOK)}catch(_){};load()};
+const H=()=>({'content-type':'application/json',authorization:'Bearer '+TOK});
+const logEl=()=>$('#log');
+function log(m){const el=logEl();if(!el)return;el.textContent=new Date().toLocaleTimeString('id-ID')+'  '+m+'\n'+el.textContent}
+async function post(p,b){try{const r=await fetch(p,{method:'POST',headers:H(),body:JSON.stringify(b)});const j=await r.json();log(p+' '+JSON.stringify(b)+' → '+(r.ok?'ok':JSON.stringify(j)));setTimeout(refresh,300);return j}catch(e){log('gagal: '+e.message)}}
+const sim=(gate,action,x={})=>post('/api/sim',{gate,action,...x});
+let built=false;
+async function load(){
+  const h=await (await fetch('/health')).json();
+  $('#st').innerHTML=`<span class="chip">${esc(h.site)}</span><span class="chip ${h.backend?'ok':'bad'}">Backend: ${h.backend?'online':'offline / lokal'}</span><span class="chip">Antrean sinkron: ${h.outbox}</span>`;
+  if(!built){built=true;$('#gates').innerHTML=h.gates.map(g=>`
+  <section class="card" data-g="${esc(g.id)}">
+    <h2>${esc(g.id)} <span class="tag">${g.mode==='entry'?'Masuk':'Keluar'}</span></h2>
+    <iframe src="/display?gate=${encodeURIComponent(g.id)}" title="Layar ${esc(g.id)}"></iframe>
+    <div class="kv" data-kv></div>
+    <div class="row"><button class="warn" data-a="open">Buka palang manual</button><button data-a="reset">Reset layar</button><a href="/display?gate=${encodeURIComponent(g.id)}" target="_blank"><button>Layar penuh ↗</button></a></div>
+    <hr style="border:0;border-top:1px solid #e3e8f3;width:100%">
+    <small>Simulasi (uji coba tanpa alat)</small>
+    <div class="row"><input class="pl" data-plate value="${g.mode==='entry'?'B 7712 GTK':'G 1784 KT'}" aria-label="Plat"><select data-type><option value="car">Mobil</option><option value="moto">Motor</option><option value="truck">Truk</option><option value="bus">Bus</option></select><button class="pri" data-a="arrive">Kendaraan datang</button></div>
+    ${g.mode==='exit'?`<div class="row"><button class="y" data-a="tap">Tap e-money</button><button data-a="tapLow">Tap saldo kurang</button><button data-a="qris">QRIS terbayar</button><button data-a="member">Scan QR member</button></div>`:`<div class="row"><button data-a="member">Scan QR member</button></div>`}
+    <div class="row"><button data-a="pass">Kendaraan lewat</button><button data-a="help">Tombol bantuan</button><button data-a="off">Putus backend</button><button data-a="on">Sambung backend</button></div>
+  </section>`).join('')+'<pre id="log" aria-label="Log"></pre>';
+  document.querySelectorAll('[data-g]').forEach(c=>c.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const g=c.dataset.g,a=b.dataset.a;
+    if(a==='open')post('/api/open',{gate:g,by:'panel'});else if(a==='arrive')sim(g,'arrive',{plate:c.querySelector('[data-plate]').value,type:c.querySelector('[data-type]').value});
+    else if(a==='tap')sim(g,'tap',{bank:'MANDIRI',balance:250000});else if(a==='tapLow')sim(g,'tap',{bank:'BRI',balance:3000});
+    else if(a==='off'||a==='on')sim(g,'offline',{online:a==='on'});else sim(g,a)}));}
+  refresh(h);
+}
+async function refresh(h){
+  try{h=h||await (await fetch('/health')).json()}catch(_){return}
+  for(const g of h.gates){const el=document.querySelector(`[data-g="${CSS.escape(g.id)}"] [data-kv]`);if(!el)continue;
+    el.innerHTML=`<span>Layar</span><b>${esc(g.view)}</b><span>Kendaraan</span><div>${g.plate?`<span class="plate">${esc(g.plate)}</span>`:'—'}</div><span>Tagihan</span><b>${g.fee!=null?'Rp'+Number(g.fee).toLocaleString('id-ID'):'—'}</b><span>Controller</span><b style="color:${g.controller?'var(--gp-go)':'var(--gp-stop)'}">${g.controller?'terhubung':'tidak terhubung'}</b><span>Layar aktif</span><b>${g.displays}</b>`}
+}
+load();setInterval(refresh,2000);
+</script>
+</body>
+</html>

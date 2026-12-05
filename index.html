@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetPark Smart Parking</title>
+<meta name="description" content="GetPark: sistem parkir pintar tanpa tiket dengan rekognisi plat, QRIS, kartu e-money, QR member, dan dashboard real-time.">
+<meta property="og:title" content="GetPark Smart Parking">
+<meta property="og:description" content="Parkir tanpa tiket, palang terbuka sendiri.">
+<meta name="theme-color" content="#1450ff">
+<meta property="og:image" content="/assets/brand/getpark-logo.svg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+SC:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/00-brand.css">
+<link rel="stylesheet" href="assets/css/01-base.css">
+<link rel="stylesheet" href="assets/css/02-landing.css">
+<link rel="stylesheet" href="assets/css/03-dashboard-widgets.css">
+<link rel="stylesheet" href="assets/css/04-landing-sections.css">
+<link rel="stylesheet" href="assets/css/05-login.css">
+<link rel="stylesheet" href="assets/css/06-dashboard.css">
+<link rel="stylesheet" href="assets/css/07-theme.css">
+<link rel="stylesheet" href="assets/css/08-settings.css">
+<link rel="stylesheet" href="assets/css/09-contact.css">
+<link rel="stylesheet" href="assets/css/10-qr-member.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="gp-mark" viewBox="0 0 64 64"><defs><clipPath id="gpmc"><rect width="64" height="64" rx="16"/></clipPath><pattern id="gpms" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#ffc21a"/><rect x="6" width="6" height="12" fill="#111111"/></pattern></defs><g clip-path="url(#gpmc)"><rect width="64" height="64" fill="#1450ff"/><rect y="53" width="64" height="11" fill="url(#gpms)"/></g><path fill="#ffffff" fill-rule="evenodd" d="M18 12h15.5a12.5 12.5 0 0 1 0 25H27v11h-9V12zm9 8v9h6a4.5 4.5 0 0 0 0-9z"/><circle cx="48.5" cy="15" r="3.4" fill="#ffc21a"/></symbol></svg>
+<div id="prog"></div>
+
+<!-- ================= LANDING ================= -->
+<div id="v-home" class="view">
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#home" aria-label="GetPark"><svg class="gpm" aria-hidden="true"><use href="#gp-mark"/></svg><span class="gpw">Get<b>Park</b></span></a>
+  <nav class="links"><a href="#" data-go="fitur" data-i="nav_feat"></a><a href="#" data-go="cara" data-i="nav_how"></a><a href="#" data-go="bayar" data-i="nav_pay"></a><a href="#" data-go="faq" data-i="nav_faq"></a><a href="#" data-go="ops-sec" data-i="nav_dash"></a><a href="#" data-go="kontak" data-i="nav_contact"></a></nav>
+  <div class="tools">
+    <select class="sel lang" aria-label="Language"><option value="id">ID</option><option value="en">EN</option><option value="zh">中文</option></select>
+    <button class="ic theme" aria-label="Theme"></button>
+    <a class="btn b-ghost" href="#login" data-i="nav_login"></a>
+    <a class="btn b-yel" href="#login" data-i="nav_demo"></a>
+  </div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="htxt">
+    <span class="pill hx"><b>NEW</b><span data-i="h_tag"></span></span>
+    <h1 id="h1"><span class="l1" data-i="h_t1"></span><br><span class="l2" data-i="h_t2"></span></h1>
+    <p class="lead hx" data-i="h_sub"></p>
+    <div class="ctas hx"><a class="btn b-yel" href="#login" data-i="h_c1"></a><a class="btn b-ghost" href="#" data-go="cara" data-i="h_c2"></a></div>
+    <div class="chk hx"><span data-i="h_b1"></span><span data-i="h_b2"></span><span data-i="h_b3"></span></div>
+  </div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 680 440" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1);stop-opacity:0"/><stop offset="1" style="stop-color:var(--sky2);stop-opacity:.35"/></linearGradient>
+        <pattern id="hz" width="28" height="12" patternUnits="userSpaceOnUse" patternTransform="skewX(-35)"><rect width="14" height="12" fill="#ffc21a"/><rect x="14" width="14" height="12" fill="#1b1b1b"/></pattern>
+        <linearGradient id="beam" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc21a" stop-opacity=".85"/><stop offset="1" stop-color="#ffc21a" stop-opacity=".05"/></linearGradient>
+        <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d3e6"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ec0ff"/><stop offset="1" stop-color="#1d3a8a"/></linearGradient>
+      </defs>
+      <rect x="-40" y="60" width="760" height="290" fill="url(#sky)"/>
+      <g style="fill:var(--bld)" opacity=".55">
+        <rect x="20" y="150" width="70" height="200" rx="4"/><rect x="100" y="110" width="54" height="240" rx="4"/><rect x="330" y="140" width="80" height="210" rx="4"/><rect x="420" y="180" width="60" height="170" rx="4"/>
+      </g>
+      <g fill="#fff" opacity=".18"><rect x="30" y="165" width="12" height="9"/><rect x="52" y="165" width="12" height="9"/><rect x="30" y="185" width="12" height="9"/><rect x="112" y="126" width="10" height="9"/><rect x="132" y="126" width="10" height="9"/><rect x="112" y="146" width="10" height="9"/><rect x="345" y="156" width="14" height="9"/><rect x="370" y="156" width="14" height="9"/><rect x="345" y="176" width="14" height="9"/></g>
+      <!-- canopy -->
+      <rect x="180" y="96" width="460" height="16" rx="6" fill="#0d1a3d" opacity=".9"/>
+      <rect x="196" y="112" width="8" height="230" fill="#0d1a3d" opacity=".7"/><rect x="618" y="112" width="8" height="230" fill="#0d1a3d" opacity=".7"/>
+      <rect x="300" y="78" width="150" height="26" rx="6" fill="#1450ff"/><text x="375" y="96" text-anchor="middle" fill="#fff" font-weight="800" font-size="13" font-family="Plus Jakarta Sans,sans-serif" letter-spacing="2">GETPARK · EXIT</text>
+      <!-- P sign -->
+      <rect x="648" y="150" width="6" height="192" fill="#9aa7bf"/><rect x="626" y="118" width="50" height="50" rx="10" fill="#1450ff" stroke="#fff" stroke-width="3"/><text x="651" y="155" text-anchor="middle" fill="#fff" font-weight="800" font-size="32" font-family="Plus Jakarta Sans,sans-serif">P</text>
+      <!-- ground -->
+      <rect x="-40" y="342" width="760" height="110" style="fill:var(--asph)"/>
+      <rect x="-40" y="342" width="760" height="5" fill="#ffffff" opacity=".12"/>
+      <g fill="#fff" opacity=".55"><rect x="0" y="392" width="44" height="5" rx="2"/><rect x="90" y="392" width="44" height="5" rx="2"/><rect x="180" y="392" width="44" height="5" rx="2"/><rect x="270" y="392" width="44" height="5" rx="2"/><rect x="360" y="392" width="44" height="5" rx="2"/><rect x="450" y="392" width="44" height="5" rx="2"/><rect x="540" y="392" width="44" height="5" rx="2"/><rect x="630" y="392" width="44" height="5" rx="2"/></g>
+      <rect x="296" y="344" width="8" height="40" fill="#fff" opacity=".7"/>
+      <!-- camera -->
+      <rect x="596" y="150" width="6" height="192" fill="#9aa7bf"/>
+      <g transform="rotate(-14 590 156)"><rect x="556" y="146" width="48" height="20" rx="5" fill="#e8edf6"/><rect x="548" y="150" width="10" height="12" rx="2" fill="#1b2333"/><circle id="camled" cx="598" cy="152" r="2.6" fill="#f04438"/></g>
+      <polygon id="beam" points="552,160 296,276 296,322" fill="url(#beam)" opacity="0"/>
+      <!-- terminal -->
+      <rect x="226" y="168" width="44" height="174" rx="9" fill="#e9eef7"/><rect x="226" y="168" width="44" height="174" rx="9" fill="none" stroke="#1450ff" stroke-width="3"/>
+      <rect x="232" y="178" width="32" height="36" rx="4" fill="#0b1220"/>
+      <text id="scr" x="248" y="199" text-anchor="middle" fill="#7CFFB2" font-weight="800" font-size="7" font-family="ui-monospace,monospace"></text>
+      <rect id="reader" x="236" y="222" width="24" height="16" rx="3" fill="#1450ff"/><path d="M243 226q5 4 0 8M248 225q7 5 0 10" stroke="#fff" stroke-width="1.6" fill="none"/>
+      <!-- barrier -->
+      <g id="arm"><rect x="306" y="268" width="232" height="13" rx="6.5" fill="url(#hz)" stroke="#1b1b1b" stroke-width="1.5"/><circle cx="314" cy="274.5" r="4" fill="#f04438"/></g>
+      <rect x="520" y="262" width="34" height="80" rx="7" fill="#ffc21a"/><rect x="520" y="300" width="34" height="8" fill="#1b1b1b" opacity=".85"/><circle cx="537" cy="275" r="7" fill="#1b1b1b"/><circle cx="537" cy="275" r="3" fill="#ffc21a"/>
+      <!-- card being tapped -->
+      <rect id="card" x="200" y="246" width="26" height="17" rx="3" fill="#ffc21a" stroke="#1b1b1b" stroke-width="1.5" opacity="0"/>
+      <!-- car -->
+      <g id="car" transform="translate(-14 0)">
+        <ellipse cx="160" cy="344" rx="150" ry="7" fill="#000" opacity=".28"/>
+        <g transform="matrix(-1 0 0 1 322 0)">
+        <path d="M14 302Q16 274 44 270L86 266Q108 236 146 232L214 232Q240 234 258 264L292 270Q308 274 308 298L308 314Q308 322 300 322L22 322Q14 322 14 314Z" fill="url(#body)" stroke="#0b1220" stroke-opacity=".15"/>
+        <path d="M100 266Q118 242 148 240L176 240L176 266Z" fill="url(#glass)"/><path d="M184 240L212 240Q232 242 246 266L184 266Z" fill="url(#glass)"/>
+        <rect x="178" y="240" width="5" height="27" fill="#d7deea"/>
+        <rect x="14" y="288" width="294" height="5" fill="#1450ff" opacity=".9"/>
+        </g>
+        <rect x="292" y="278" width="14" height="8" rx="3" fill="#fff6c2"/><rect x="14" y="280" width="8" height="10" rx="2" fill="#f04438"/>
+        <rect x="150" y="276" width="16" height="3" rx="1.5" fill="#8b96ab"/><rect x="214" y="276" width="16" height="3" rx="1.5" fill="#8b96ab"/>
+        <g class="wh"><circle cx="76" cy="322" r="22" fill="#141a26"/><circle cx="76" cy="322" r="10" fill="#c7cfdd"/><path d="M76 312v20M66 322h20" stroke="#141a26" stroke-width="3"/></g>
+        <g class="wh"><circle cx="246" cy="322" r="22" fill="#141a26"/><circle cx="246" cy="322" r="10" fill="#c7cfdd"/><path d="M246 312v20M236 322h20" stroke="#141a26" stroke-width="3"/></g>
+      </g>
+    </svg>
+    <div class="chip c1"><small data-i="sc_plate"></small><span class="pl" id="cPlate">G 1784 KT</span> <span class="ok">✓ 98.6%</span></div>
+    <div class="chip c2"><small data-i="sc_fee"></small><b id="cFee">2j 14m · Rp8.000</b></div>
+    <div class="chip c3"><small id="cCh">QRIS</small><b class="ok" data-i="sc_paid"></b></div>
+  </div>
+</div></section>
+
+<section class="stats band" style="padding-block:28px"><div class="wrap">
+  <div class="stat rv"><b class="cnt" data-to="7">7</b><span data-i="st_1"></span></div>
+  <div class="stat rv"><b class="cnt" data-to="4">4</b><span data-i="st_2"></span></div>
+  <div class="stat rv"><b><span class="cnt" data-to="24">24</span>/7</b><span data-i="st_3"></span></div>
+  <div class="stat rv"><b class="cnt" data-to="3">3</b><span data-i="st_4"></span></div>
+</div></section>
+
+<section class="band" id="cara"><div class="wrap">
+  <h2 class="rv" data-i="how_t"></h2><p class="sub rv" data-i="how_s"></p>
+  <div class="stage rv">
+    <div class="scw">
+      <svg viewBox="0 0 520 260" aria-hidden="true">
+        <defs>
+          <symbol id="cs" viewBox="0 0 160 64"><path d="M6 40Q7 30 18 28L30 26Q40 10 58 8L94 8Q108 9 120 24L146 27Q156 29 156 40V48Q156 52 152 52H10Q6 52 6 48Z" fill="#f4f7fc" stroke="#0b1220" stroke-opacity=".2"/><path d="M36 26Q46 13 60 12H74V26Z" fill="#1d3a8a"/><path d="M78 12H94Q104 13 113 26H78Z" fill="#1d3a8a"/><rect x="6" y="34" width="150" height="3" fill="#1450ff"/><rect x="148" y="30" width="7" height="5" rx="2" fill="#fff6c2"/><rect x="6" y="31" width="5" height="6" rx="1" fill="#f04438"/><circle cx="38" cy="52" r="11" fill="#141a26"/><circle cx="38" cy="52" r="5" fill="#c7cfdd"/><circle cx="124" cy="52" r="11" fill="#141a26"/><circle cx="124" cy="52" r="5" fill="#c7cfdd"/></symbol>
+          <linearGradient id="bm2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc21a" stop-opacity=".85"/><stop offset="1" stop-color="#ffc21a" stop-opacity=".05"/></linearGradient>
+        </defs>
+        <!-- 0 · arrive -->
+        <g class="scn on" data-s="0">
+          <rect y="204" width="520" height="56" fill="#151b27"/><g fill="#fff" opacity=".4"><rect x="10" y="232" width="40" height="4" rx="2"/><rect x="90" y="232" width="40" height="4" rx="2"/><rect x="170" y="232" width="40" height="4" rx="2"/><rect x="250" y="232" width="40" height="4" rx="2"/><rect x="330" y="232" width="40" height="4" rx="2"/><rect x="410" y="232" width="40" height="4" rx="2"/></g>
+          <rect x="436" y="76" width="6" height="128" fill="#9aa7bf"/><rect x="404" y="70" width="40" height="17" rx="4" fill="#e8edf6"/><rect x="398" y="74" width="8" height="10" rx="2" fill="#1b2333"/>
+          <polygon class="b0" points="400,82 248,164 248,198" fill="url(#bm2)"/>
+          <g class="a0"><rect x="252" y="166" width="124" height="10" rx="5" fill="url(#hz)" stroke="#1b1b1b"/></g>
+          <rect x="364" y="160" width="26" height="44" rx="5" fill="#ffc21a"/><circle cx="377" cy="171" r="5" fill="#1b1b1b"/>
+          <g class="c0"><use href="#cs" x="0" y="142" width="160" height="64"/></g>
+          <g class="p0"><rect x="110" y="44" width="170" height="64" rx="12" fill="#fff"/><rect x="124" y="56" width="142" height="26" rx="5" fill="#fafafa" stroke="#111" stroke-width="2.5"/><text x="195" y="75" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="800" font-size="16" fill="#111" letter-spacing="1.5">G 1784 KT</text><text x="195" y="99" text-anchor="middle" font-size="10.5" font-weight="800" fill="#12b76a" font-family="Plus Jakarta Sans,sans-serif" data-i="op_rec"></text></g>
+        </g>
+        <!-- 1 · park (top view) -->
+        <g class="scn" data-s="1">
+          <rect width="520" height="260" fill="#151b27"/>
+          <g stroke="#fff" stroke-opacity=".35" stroke-width="2" fill="none"><path d="M36 24V92M112 24V92M188 24V92M264 24V92M340 24V92M416 24V92M492 24V92M36 168V236M112 168V236M188 168V236M264 168V236M340 168V236M416 168V236M492 168V236"/></g>
+          <g fill="#ffc21a" opacity=".55"><rect x="0" y="128" width="26" height="4" rx="2"/><rect x="60" y="128" width="26" height="4" rx="2"/><rect x="120" y="128" width="26" height="4" rx="2"/><rect x="180" y="128" width="26" height="4" rx="2"/><rect x="240" y="128" width="26" height="4" rx="2"/><rect x="360" y="128" width="26" height="4" rx="2"/><rect x="420" y="128" width="26" height="4" rx="2"/></g>
+          <g><rect x="48" y="32" width="52" height="52" rx="8" fill="#f04438" transform="rotate(0)"/><rect x="124" y="32" width="52" height="52" rx="8" fill="#e8edf6"/><rect x="200" y="32" width="52" height="52" rx="8" fill="#1d4ed8"/><rect x="352" y="32" width="52" height="52" rx="8" fill="#9ca3af"/><rect x="428" y="32" width="52" height="52" rx="8" fill="#e8edf6"/><rect x="48" y="176" width="52" height="52" rx="8" fill="#9ca3af"/><rect x="124" y="176" width="52" height="52" rx="8" fill="#065f46"/><rect x="276" y="176" width="52" height="52" rx="8" fill="#f04438"/><rect x="352" y="176" width="52" height="52" rx="8" fill="#e8edf6"/><rect x="428" y="176" width="52" height="52" rx="8" fill="#1f2937"/></g>
+          <g fill="#0b1220" opacity=".45"><rect x="56" y="40" width="36" height="14" rx="4"/><rect x="132" y="40" width="36" height="14" rx="4"/><rect x="208" y="40" width="36" height="14" rx="4"/><rect x="360" y="40" width="36" height="14" rx="4"/><rect x="436" y="40" width="36" height="14" rx="4"/><rect x="56" y="206" width="36" height="14" rx="4"/><rect x="132" y="206" width="36" height="14" rx="4"/><rect x="284" y="206" width="36" height="14" rx="4"/><rect x="360" y="206" width="36" height="14" rx="4"/><rect x="436" y="206" width="36" height="14" rx="4"/></g>
+          <rect class="g1" x="270" y="28" width="64" height="60" rx="8" fill="none" stroke="#12b76a" stroke-width="3"/>
+          <rect class="g1" x="194" y="172" width="64" height="60" rx="8" fill="none" stroke="#12b76a" stroke-width="3" opacity=".0"/>
+          <g class="c1"><rect x="-27" y="-15" width="54" height="30" rx="8" fill="#ffffff"/><rect x="6" y="-11" width="12" height="22" rx="3" fill="#1d3a8a"/><rect x="-20" y="-11" width="9" height="22" rx="3" fill="#1d3a8a" opacity=".7"/><rect x="24" y="-12" width="3" height="6" rx="1" fill="#fff6c2"/><rect x="24" y="6" width="3" height="6" rx="1" fill="#fff6c2"/></g>
+          <g transform="translate(372 108)"><rect width="140" height="44" rx="10" fill="#fff"/><text x="12" y="18" font-size="10" fill="#5b6577" font-family="Plus Jakarta Sans,sans-serif" font-weight="700">ZONA A</text><text class="n150" x="12" y="36" font-size="15" font-weight="800" fill="#0b1220" font-family="Plus Jakarta Sans,sans-serif">150 / 180</text><text class="n151" x="12" y="36" font-size="15" font-weight="800" fill="#12b76a" font-family="Plus Jakarta Sans,sans-serif">151 / 180 ▲</text></g>
+        </g>
+        <!-- 2 · exit read -->
+        <g class="scn" data-s="2">
+          <rect y="204" width="520" height="56" fill="#151b27"/>
+          <rect x="456" y="64" width="6" height="140" fill="#9aa7bf"/><rect x="424" y="58" width="40" height="17" rx="4" fill="#e8edf6"/><rect x="418" y="62" width="8" height="10" rx="2" fill="#1b2333"/>
+          <polygon class="b2" points="420,70 286,160 286,200" fill="url(#bm2)"/>
+          <g class="c2"><use href="#cs" x="130" y="142" width="160" height="64"/></g>
+          <g class="bx2" stroke="#ffc21a" stroke-width="3" fill="none"><path d="M270 150v-10h12M292 140h12v10M304 190v10h-12M282 200h-12v-10"/></g>
+          <g transform="translate(20 22)"><rect width="196" height="96" rx="14" fill="#fff"/><circle cx="30" cy="34" r="15" fill="none" stroke="#1450ff" stroke-width="3"/><line class="hand" x1="30" y1="34" x2="30" y2="24" stroke="#1450ff" stroke-width="3" stroke-linecap="round"/><text x="54" y="28" font-size="10.5" fill="#5b6577" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" data-i="col_dur"></text><text id="s2d" x="54" y="46" font-size="17" font-weight="800" fill="#0b1220" font-family="Plus Jakarta Sans,sans-serif">2j 14m</text><line x1="14" y1="60" x2="182" y2="60" stroke="#e2e7ef"/><text x="14" y="80" font-size="10.5" fill="#5b6577" font-weight="700" font-family="Plus Jakarta Sans,sans-serif" data-i="col_fee"></text><text id="s2f" x="182" y="82" text-anchor="end" font-size="17" font-weight="800" fill="#1450ff" font-family="Plus Jakarta Sans,sans-serif">Rp11.000</text></g>
+        </g>
+        <!-- 3 · pay -->
+        <g class="scn" data-s="3">
+          <rect width="520" height="260" fill="none"/>
+          <rect x="206" y="22" width="108" height="220" rx="16" fill="#e9eef7"/><rect x="206" y="22" width="108" height="220" rx="16" fill="none" stroke="#1450ff" stroke-width="3"/>
+          <rect class="scr3" x="218" y="36" width="84" height="64" rx="8" fill="#0b1220"/>
+          <text class="amt3" x="260" y="74" text-anchor="middle" font-size="16" font-weight="800" fill="#7CFFB2" font-family="ui-monospace,monospace">Rp11.000</text>
+          <text class="ok3" x="260" y="74" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans,sans-serif" data-i="op_paid"></text>
+          <rect x="226" y="128" width="68" height="46" rx="8" fill="#1450ff"/>
+          <g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path class="arc a1" d="M252 142q7 9 0 18"/><path class="arc a2" d="M260 136q12 15 0 30"/><path class="arc a3" d="M268 130q17 21 0 42"/></g>
+          <g class="k3"><rect x="40" y="128" width="72" height="46" rx="7" fill="#ffc21a" stroke="#1b1b1b" stroke-width="2"/><rect x="50" y="140" width="16" height="12" rx="2" fill="#fff" opacity=".8"/><text x="104" y="166" text-anchor="end" font-size="9" font-weight="800" fill="#1b1b1b" font-family="Plus Jakarta Sans,sans-serif">e-Money</text></g>
+          <g transform="translate(380 70)"><rect width="104" height="128" rx="16" fill="#fff"/><g fill="#0b1220"><rect x="16" y="16" width="22" height="22" rx="3"/><rect x="66" y="16" width="22" height="22" rx="3"/><rect x="16" y="66" width="22" height="22" rx="3"/><rect x="44" y="20" width="8" height="8"/><rect x="44" y="44" width="16" height="8"/><rect x="66" y="48" width="8" height="16"/><rect x="78" y="70" width="10" height="10"/><rect x="44" y="70" width="12" height="18"/><rect x="62" y="80" width="8" height="8"/></g><rect class="qs" x="10" y="14" width="84" height="3" fill="#f04438"/><text x="52" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#0b1220" font-family="Plus Jakarta Sans,sans-serif">QRIS</text></g>
+        </g>
+        <!-- 4 · open -->
+        <g class="scn" data-s="4">
+          <rect y="204" width="520" height="56" fill="#151b27"/><g fill="#fff" opacity=".4"><rect x="10" y="232" width="40" height="4" rx="2"/><rect x="90" y="232" width="40" height="4" rx="2"/><rect x="170" y="232" width="40" height="4" rx="2"/><rect x="250" y="232" width="40" height="4" rx="2"/><rect x="330" y="232" width="40" height="4" rx="2"/><rect x="410" y="232" width="40" height="4" rx="2"/></g>
+          <g class="a4"><rect x="222" y="164" width="124" height="10" rx="5" fill="url(#hz)" stroke="#1b1b1b"/></g>
+          <rect x="334" y="158" width="26" height="46" rx="5" fill="#ffc21a"/><circle cx="347" cy="169" r="5" fill="#1b1b1b"/>
+          <g class="c4"><use href="#cs" x="0" y="142" width="160" height="64"/></g>
+          <g transform="translate(36 34)"><circle cx="26" cy="26" r="24" fill="#12b76a" opacity=".18"/><circle class="ck" cx="26" cy="26" r="20" fill="none" stroke="#12b76a" stroke-width="4"/><path class="ck2" d="M16 27l7 7 13-15" fill="none" stroke="#12b76a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="lg4" transform="translate(300 34)"><rect width="190" height="56" rx="12" fill="#fff"/><text x="14" y="23" font-size="10.5" fill="#5b6577" font-weight="700" font-family="Plus Jakarta Sans,sans-serif">LOG · OUT-1</text><text x="14" y="43" font-size="15" font-weight="800" fill="#0b1220" font-family="ui-monospace,monospace">G 1784 KT</text><text x="176" y="43" text-anchor="end" font-size="13" font-weight="800" fill="#12b76a" font-family="Plus Jakarta Sans,sans-serif">+Rp11.000</text></g>
+        </g>
+      </svg>
+      <div class="stcap"><span class="stn" id="stn">1/5</span><b id="stt"></b></div>
+    </div>
+    <div class="ro"><div class="roh"><span>GetPark Edge</span><span class="live"><i></i>LIVE</span></div><div id="roL"></div><div class="rop"><i id="ropb"></i></div></div>
+  </div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band alt" id="fitur"><div class="wrap">
+  <h2 class="rv" data-i="ft_t"></h2><p class="sub rv" data-i="ft_s"></p>
+  <div class="feats" id="feats"></div>
+</div></section>
+
+<section class="band" id="bayar"><div class="wrap">
+  <h2 class="rv" data-i="pay_t"></h2><p class="sub rv" data-i="pay_s"></p>
+</div>
+  <div class="mq"><div class="row" id="pays"></div></div>
+</section>
+
+<section class="band alt" id="ops-sec"><div class="wrap">
+  <h2 class="rv" data-i="op_t"></h2><p class="sub rv" data-i="op_s"></p>
+  <div class="ops rv">
+    <div class="opbar"><i></i><i></i><i></i><b>GetPark Cloud</b><span data-i="op_site"></span><span class="r" id="oClock"></span></div>
+    <div class="opg">
+      <div class="opc"><small data-i="op_gates"></small><div id="oGates"></div></div>
+      <div class="ostack">
+        <div class="opc"><small data-i="op_veh"></small><div class="onum" id="oIn">0</div><div class="ospark" id="oSpark"></div></div>
+        <div class="opc"><small data-i="op_sess"></small><div class="onum" id="oAct">0</div><div class="osub" id="oSub"></div></div>
+      </div>
+      <div class="opc feedc"><small data-i="op_feed"></small><div class="ofeed" id="oFeed"></div></div>
+    </div>
+  </div>
+  <div class="opfoot"><span class="note" data-i="f_note"></span><a class="btn b-blue" href="#login" data-i="pv_btn"></a></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 class="rv" data-i="ar_t"></h2><p class="sub rv" data-i="ar_s"></p>
+  <div class="arch" id="arch"></div>
+  <h3 class="rv" style="margin-top:44px" data-i="who_t"></h3>
+  <div class="who rv" id="who"></div>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap">
+  <h2 class="rv" data-i="faq_t"></h2>
+  <div class="faq" id="faqs"></div>
+</div></section>
+
+<section class="band ctb" id="kontak"><div class="wrap">
+  <h2 class="rv" data-i="ct_t"></h2><p class="sub rv" data-i="ct_s"></p>
+  <div class="ctg">
+    <div class="ctc wa rv"><div class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.6-1.9-.9-.9.9c-1-.4-2.1-1.5-2.6-2.6l.9-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg></div><div><small data-i="c_wa"></small><b data-ct="wa-num"></b></div><div class="cta2"><a class="btn b-wa" data-ct="wa-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.6-1.9-.9-.9.9c-1-.4-2.1-1.5-2.6-2.6l.9-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg><span data-i="ct_wa"></span></a><button class="ic cpb" data-cpt="wa" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h3"/></svg></button></div></div>
+    <div class="ctc ml rv"><div class="cti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg></div><div><small data-i="c_mail"></small><b data-ct="mail"></b></div><div class="cta2"><a class="btn b-blue" data-ct="mail-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><span data-i="ct_mail"></span></a><button class="ic cpb" data-cpt="mail" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 00-2-2H5a2 2 0 00-2 2v9a2 2 0 002 2h3"/></svg></button></div></div>
+  </div>
+  <p class="cth rv"><i></i><span data-i="c_hours"></span>: <b data-ct="hours"></b></p>
+</div></section>
+<a class="fwa" data-ct="wa-link" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.6-1.9-.9-.9.9c-1-.4-2.1-1.5-2.6-2.6l.9-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg><span data-i="ct_wa"></span></a>
+<section class="band"><div class="wrap">
+  <div class="cta rv"><div><h2 data-i="cta_t"></h2><p data-i="cta_s"></p></div><div class="flt"><a class="btn b-yel" href="#login" data-i="cta_b"></a><a class="btn b-wa" data-ct="wa-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.6-1.9-.9-.9.9c-1-.4-2.1-1.5-2.6-2.6l.9-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg><span data-i="ct_wa"></span></a></div></div>
+</div></section>
+<footer><div class="wrap"><span data-i="f_copy"></span><span class="fct"><a data-ct="wa-link" target="_blank" rel="noopener">WA <span data-ct="wa-num"></span></a> · <a data-ct="mail-link"><span data-ct="mail"></span></a></span><span data-i="f_note"></span></div></footer>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="v-login" class="view">
+<div class="lg">
+  <div class="lgart">
+    <a class="logo" href="#home" style="color:#fff" aria-label="GetPark"><svg class="gpm" aria-hidden="true"><use href="#gp-mark"/></svg><span class="gpw">Get<b>Park</b></span></a>
+    <div class="plates"><div class="plate">G 1784 KT<small>11·29</small><span class="ok"></span></div><div class="plate">H 2390 AB<small>04·28</small><span class="ok"></span></div><div class="plate">B 7712 GTK<small>08·30</small><span class="ok"></span></div></div>
+    <div><h2 data-i="lg_side_t"></h2><p data-i="lg_side_s"></p></div>
+  </div>
+  <div class="lgf"><div class="lgbox">
+    <div class="lgtop"><a href="#home" style="font-weight:600;text-decoration:none;color:var(--mute)" data-i="lg_back"></a>
+      <div class="tools"><select class="sel lang" aria-label="Language"><option value="id">ID</option><option value="en">EN</option><option value="zh">中文</option></select><button class="ic theme" aria-label="Theme"></button></div></div>
+    <h1 data-i="lg_t"></h1><p style="color:var(--mute)" data-i="lg_s"></p>
+    <form id="lgform" novalidate>
+      <div class="fld"><label for="em" data-i="lg_email"></label><input id="em" type="email" autocomplete="username" value="operator@getpark.id"></div>
+      <div class="fld"><label for="pw" data-i="lg_pass"></label><input id="pw" type="password" autocomplete="current-password" value="demo1234"></div>
+      <div class="lgrow"><label><input type="checkbox" id="rem" checked><span data-i="lg_rem"></span></label><span style="color:var(--mute)">demo1234</span></div>
+      <div class="err" id="lgerr" role="alert"></div>
+      <button class="btn b-blue" type="submit" data-i="lg_btn"></button>
+      <button class="btn b-line" type="button" id="demoBtn" data-i="lg_demo"></button>
+      <p class="lghelp"><span data-i="ct_need"></span> <a data-ct="wa-link" target="_blank" rel="noopener">WhatsApp</a> · <a data-ct="mail-link">Email</a></p>
+    </form>
+  </div></div>
+</div>
+</div>
+
+<!-- ================= DASHBOARD ================= -->
+<div id="v-dash" class="view">
+<div class="db">
+  <aside class="sb" id="sb" data-lenis-prevent>
+    <a class="logo" href="#home" aria-label="GetPark"><svg class="gpm" aria-hidden="true"><use href="#gp-mark"/></svg><span class="gpw">Get<b>Park</b></span></a>
+    <a class="it" href="#dashboard" data-pg="ov" title=""><span class="sic" style="--ic:#4f7bff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span><span data-i="pg_ov"></span></a>
+    <a class="it" href="#dash-ana" data-pg="ana" title=""><span class="sic" style="--ic:#8b5cf6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg></span><span data-i="pg_ana"></span></a>
+    <a class="it" href="#dash-pay" data-pg="pay" title=""><span class="sic" style="--ic:#12b76a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><span data-i="pg_pay"></span></a>
+    <a class="it" href="#dash-cam" data-pg="cam" title=""><span class="sic" style="--ic:#06b6d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/></svg></span><span data-i="pg_cam"></span></a>
+    <a class="it" href="#dash-log" data-pg="log" title=""><span class="sic" style="--ic:#f5a300"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2"/><rect x="6" y="9" width="12" height="6" rx="1"/></svg></span><span data-i="pg_log"></span></a>
+    <a class="it" href="#dash-help" data-pg="help" title=""><span class="sic" style="--ic:#f04438"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M14.8 14.8l3.6 3.6M18.4 5.6l-3.6 3.6M9.2 14.8l-3.6 3.6"/></svg></span><span data-i="pg_help"></span><span class="sbadge" id="sbHelp" hidden>0</span></a>
+    <a class="it" href="#dash-gate" data-pg="gate" title=""><span class="sic" style="--ic:#eab308"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V10M4 12l16-6"/><rect x="2" y="17" width="5" height="4" rx="1"/></svg></span><span data-i="pg_gate"></span></a>
+    <a class="it" href="#dash-set" data-pg="set" title=""><span class="sic" style="--ic:#ec4899"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></span><span data-i="pg_set"></span></a>
+    <div class="foot"><b data-i="sim"></b><br><span data-i="f_note"></span></div>
+  </aside>
+  <div class="sbb" id="sbb"></div>
+  <main>
+    <div class="tb">
+      <button class="ic" id="sbT" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></button><span class="pgi" id="pgI"></span><h1 id="pgT"></h1><span class="live" id="live"><i></i><span data-i="d_live"></span></span><span class="site" id="siteC"></span>
+      <div class="tools"><span class="clock" id="clock"></span>
+        <button class="ic bellB" id="bellB" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg><span class="bdg" id="bdg">0</span></button>
+        <div class="np" id="np"><h4 data-i="notif"></h4><div id="npL" style="display:grid;gap:8px"></div></div>
+        <button class="ic" id="pause" aria-label="Pause"></button>
+        <select class="sel lang" aria-label="Language"><option value="id">ID</option><option value="en">EN</option><option value="zh">中文</option></select>
+        <button class="ic theme" aria-label="Theme"></button>
+        <span class="user"><i id="uIni">O</i><span id="uName">operator</span></span>
+        <button class="ic" id="logout" aria-label="Logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+      </div>
+    </div>
+    <div class="dm">
+      <section class="sec" id="d-ov" data-pg="ov">
+        <div class="kp" id="kp"></div>
+      </section>
+      <div class="g2" data-pg="ov">
+        <div class="cd"><div class="ch"><div><h3 data-i="ch_traffic"></h3><p class="cdesc" data-i="tr_s"></p></div><div class="lgd"><span><i style="background:var(--blue)"></i><span data-i="ev_in"></span></span><span><i style="background:var(--yel)"></i><span data-i="ev_out"></span></span></div></div><div class="fig" id="traffic"><svg></svg></div></div>
+        <div class="cd"><div class="ch"><h3 data-i="d_veh"></h3><span class="note" data-i="k_inside"></span></div><div class="donut"><svg viewBox="0 0 42 42" id="donut"></svg><div class="tl" id="tl"></div></div>
+          <h3 style="margin:22px 0 12px;font-size:15px" data-i="d_zone"></h3><div class="bars" id="zones"></div></div>
+      </div>
+      <section class="sec cd" id="d-pana" data-pg="pay"><div class="ch"><div><h3 data-i="d_pana"></h3><p class="cdesc" data-i="pana_s"></p></div><div class="seg" data-for="pay"><button data-p="d" class="on" data-i="p_d"></button><button data-p="w" data-i="p_w"></button><button data-p="m" data-i="p_m"></button></div></div><div class="akp" id="payK"></div><div class="g2x"><div class="fig" id="payC" style="min-height:300px"><svg></svg></div><div id="payT"></div></div></section>
+      <section class="sec g2" id="d-rev" data-pg="pay">
+        <div class="cd"><div class="ch"><h3 data-i="d_rev"></h3><span class="note" data-i="d_today"></span></div><div class="tot" id="revTot"></div><div class="bars" id="revBars"></div></div>
+        <div class="cd"><div class="ch"><h3 data-i="shift"></h3></div><div class="bars" id="shifts"></div>
+          <h3 style="margin:22px 0 10px;font-size:15px" data-i="peak"></h3><div class="heat" id="heat"></div></div>
+      </section>
+      <div class="cd" data-pg="pay"><div class="ch"><div><h3 data-i="rh_t"></h3><p class="cdesc" data-i="rh_s"></p></div><div class="lgd" id="rhLeg"></div></div><div class="fig" id="revh" style="min-height:280px"><svg></svg></div></div>
+      <section class="sec cd" id="d-ana" data-pg="ana"><div class="ch"><div><h3 data-i="d_ana"></h3><p class="cdesc" data-i="ana_s"></p></div><div class="seg" data-for="ana"><button data-p="d" class="on" data-i="p_d"></button><button data-p="w" data-i="p_w"></button><button data-p="m" data-i="p_m"></button></div></div><div class="akp" id="anaK"></div><div class="fig" id="anaC" style="min-height:300px"><svg></svg></div></section>
+      <section class="sec cd" id="d-cam" data-pg="cam"><div class="ch"><div><h3 id="camTitle"></h3><p class="cdesc"><span id="camHint" data-i="cam_hint"></span> <span data-i="cam_note"></span></p></div><div class="flt"><span class="pill2" id="camOn"></span><button class="btn b-line" id="camBack" hidden>← <span data-i="cam_back"></span></button></div></div>
+        <div class="camw" id="camw"><div class="cams grid" id="cams"></div><div class="cev" id="cev" hidden><div class="ch" style="margin-bottom:8px"><h3 style="font-size:15px" data-i="cam_ev"></h3><span class="note" id="cevN"></span></div><div id="cevL" class="cevl" data-lenis-prevent></div></div></div></section>
+      <section class="sec cd" id="d-log" data-pg="log">
+        <div class="ch"><div><h3 data-i="d_log"></h3><p class="cdesc" data-i="det_click"></p></div>
+          <div class="flt"><input id="q" type="search" autocomplete="off"><select class="sel" id="fType"></select><select class="sel" id="fCh"></select><button class="btn b-line" id="exp" style="min-height:44px" data-i="export"></button></div></div>
+        <div class="scroll logw" data-lenis-prevent><table><thead><tr><th data-i="col_time"></th><th data-i="col_plate"></th><th data-i="col_type"></th><th data-i="col_gate"></th><th data-i="col_ev"></th><th class="n" data-i="col_dur"></th><th data-i="col_ch"></th><th class="n" data-i="col_fee"></th></tr></thead><tbody id="logb"></tbody></table></div>
+        <div class="tblfoot"><span id="logc"></span><span data-i="sim"></span></div>
+        <textarea class="csv" id="csv" readonly aria-label="CSV"></textarea>
+      </section>
+      <section class="sec" id="d-det" data-pg="log" hidden></section>
+      <section class="sec supc" data-pg="help"><div class="supi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.6-1.9-.9-.9.9c-1-.4-2.1-1.5-2.6-2.6l.9-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg></div><div><b data-i="ct_sup"></b><small><span data-i="c_hours"></span>: <span data-ct="hours"></span></small></div><div class="flt"><a class="btn b-wa" data-ct="wa-link" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1120 11.5z"/><path d="M9 8.5c0 3 2.5 6 6 6.5l1-1.6-1.9-.9-.9.9c-1-.4-2.1-1.5-2.6-2.6l.9-.9-.9-1.9z" fill="currentColor" stroke="none"/></svg><span data-ct="wa-num"></span></a><a class="btn b-line" data-ct="mail-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg><span data-ct="mail"></span></a></div></section>
+      <section class="sec cd" id="d-help" data-pg="help"><div class="ch"><div><h3 data-i="d_help"></h3><p class="cdesc" data-i="help_s"></p></div></div><div class="seg htab" id="htab"></div><div class="hl" id="hl"></div></section>
+      <section class="sec" id="d-set" data-pg="set"><div class="seg" id="setTabs"></div><div id="setB"></div></section>
+      <section class="sec cd" id="d-qrm" data-pg="gate"><div class="ch"><div><h3 data-i="qm_t"></h3><p class="cdesc" data-i="qm_s"></p></div></div><div id="qmB"></div></section>
+      <section class="sec g3" id="d-gate" data-pg="gate">
+        <div class="cd"><div class="ch"><h3 data-i="d_gate"></h3></div><div class="gates" id="gates"></div></div>
+        <div class="cd"><div class="ch"><h3 data-i="d_alert"></h3></div><div class="alerts" id="alerts"></div></div>
+        <div class="cd"><div class="ch"><h3 data-i="d_member"></h3></div><div class="big2" id="mAct">128</div><small class="note" data-i="member_active"></small><div class="mlist" id="mlist"></div></div>
+      </section>
+    </div>
+  </main>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<div id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlgb"><div class="dlgh"><h3 id="dlgT"></h3><button class="ic" id="dlgX" aria-label="Close">✕</button></div><div id="dlgF"></div><div class="dlgf"><button class="btn b-line" id="dlgX2" onclick="document.getElementById('dlgX').click()" data-i="f_cancel"></button><button class="btn b-blue" id="dlgOk" data-i="f_ok"></button></div></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="assets/js/00-core.js"></script>
+<script src="assets/js/01-i18n.js"></script>
+<script src="assets/js/02-icons-theme.js"></script>
+<script src="assets/js/03-data.js"></script>
+<script src="assets/js/04-app.js"></script>
+<script src="assets/js/05-dashboard.js"></script>
+<script src="assets/js/06-analytics.js"></script>
+<script src="assets/js/07-pages.js"></script>
+<script src="assets/js/08-cameras.js"></script>
+<script src="assets/js/09-vehicle.js"></script>
+<script src="assets/js/10-settings.js"></script>
+<script src="assets/js/11-qr-member.js"></script>
+<script src="assets/js/12-help.js"></script>
+<script src="assets/js/99-main.js"></script>
+</body>
+</html>

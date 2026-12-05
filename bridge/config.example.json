@@ -1,0 +1,26 @@
+{
+  "site": "KITB Batang",
+  "lang": "id",
+  "http": { "host": "0.0.0.0", "port": 8080 },
+  "adminToken": "GANTI-token-panel-operator",
+  "lprToken": "",
+  "simulator": true,
+  "graceMinutes": 10,
+  "duplicateSeconds": 20,
+  "dataDir": "data",
+  "membersFile": "members.json",
+  "tariff": {
+    "car":   [5000, 3000, 25000],
+    "moto":  [2000, 1000, 10000],
+    "truck": [10000, 5000, 60000],
+    "bus":   [10000, 5000, 60000]
+  },
+  "member": { "secret": "GANTI-rahasia-qr-member-min-32-karakter", "ttl": 30, "discount": 0.5, "acceptDemo": true },
+  "backend": { "url": "", "apiKey": "", "syncSeconds": 15 },
+  "gates": [
+    { "id": "IN-1", "mode": "entry",
+      "controller": { "type": "sim" }, "scanner": { "type": "sim" } },
+    { "id": "OUT-1", "mode": "exit", "payTimeout": 90,
+      "controller": { "type": "sim" }, "emoney": { "type": "sim" }, "scanner": { "type": "sim" }, "qris": { "type": "sim" } }
+  ]
+}

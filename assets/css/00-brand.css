@@ -1,0 +1,32 @@
+/* GetPark · Brand tokens — dipakai landing page, dashboard SCADA, dan layar mesin gerbang
+   Ubah warna/tipografi merek di sini saja agar semua tampilan tetap seragam. */
+:root{
+  /* warna inti */
+  --gp-blue:#1450ff;        /* GetPark Blue — rambu parkir, warna utama */
+  --gp-blue-700:#0b34c4;
+  --gp-navy:#071d6b;        /* Night Navy — latar gelap, layar mesin */
+  --gp-yellow:#ffc21a;      /* Barrier Yellow — aksen, palang, sorotan */
+  --gp-asphalt:#151b27;     /* Asphalt — jalan, kamera, teks gelap */
+  --gp-ink:#0b1220;
+  --gp-paper:#ffffff;
+  /* status */
+  --gp-go:#12b76a;          /* berhasil / palang terbuka */
+  --gp-stop:#f04438;        /* ditolak / bahaya */
+  --gp-wait:#f59e0b;        /* menunggu / perhatian */
+  /* bentuk */
+  --gp-r-sm:10px;--gp-r:16px;--gp-r-lg:22px;--gp-r-pill:999px;
+  /* tipografi */
+  --gp-font:"Plus Jakarta Sans","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gp-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  /* motif khas */
+  --gp-stripe:repeating-linear-gradient(135deg,var(--gp-yellow) 0 14px,#111 14px 28px);
+  --gp-scan:linear-gradient(90deg,transparent,var(--gp-yellow),transparent);
+}
+/* logo */
+.gpm{width:36px;height:36px;flex:none;border-radius:11px;box-shadow:0 6px 16px -6px rgb(20 80 255/.55);display:block}
+.gpw{font-weight:800;letter-spacing:-.02em}.gpw b{font-weight:800;color:var(--gp-blue)}
+.on-dark .gpw b,.nav .gpw b,.sb .gpw b,.lgart .gpw b{color:var(--gp-yellow)}
+/* garis palang (motif) */
+.gp-stripe{height:8px;background:var(--gp-stripe)}
+/* plat nomor — selalu memakai huruf mono merek */
+.pn,.pl,.pplate,.plate,.big,.dplate .big,.lpout .big,.pl2,.caps span,.ofr .pn,code{font-family:var(--gp-mono)}

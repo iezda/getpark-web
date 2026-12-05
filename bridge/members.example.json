@@ -1,0 +1,6 @@
+[
+  { "id": "MBR-00128", "name": "PT Sinar Logistik", "plate": "G 1784 KT", "type": "truck", "tier": "corp", "validUntil": "2027-03-31", "saldo": 1250000, "active": true },
+  { "id": "MBR-00131", "name": "Andi Pratama", "plate": "H 2390 AB", "type": "car", "tier": "mon", "validUntil": "2026-12-31", "saldo": 85000, "active": true },
+  { "id": "MBR-00139", "name": "CV Maju Jaya", "plate": "B 7712 GTK", "type": "car", "tier": "corp", "validUntil": "2027-01-10", "saldo": 4000, "active": true },
+  { "id": "MBR-00102", "name": "Rina Susanti", "plate": "G 5021 PQ", "type": "moto", "tier": "mon", "validUntil": "2026-11-29", "saldo": 60000, "active": true }
+]

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GetPark · Identitas Brand</title>
+<meta name="description" content="Panduan identitas GetPark: logo, warna, tipografi, motif, dan penerapan di landing page, SCADA, dan layar mesin.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/00-brand.css">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:var(--gp-font);color:var(--gp-ink);background:#f5f7fc;line-height:1.55}
+a{color:var(--gp-blue)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.hero{background:radial-gradient(60vw 40vw at 90% -20%,rgb(20 80 255/.6),transparent 60%),linear-gradient(180deg,#0a2a9e,var(--gp-navy));color:#fff;padding:56px 0 0;overflow:hidden}
+.hero .logo{display:flex;align-items:center;gap:12px;font-size:22px;color:#fff;text-decoration:none}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.03em;margin:40px 0 12px;text-wrap:balance}
+.hero h1 span{color:var(--gp-yellow)}
+.hero p{max-width:620px;font-size:18px;opacity:.85;margin:0 0 40px}
+.hero .gp-stripe{height:16px}
+nav.toc{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+nav.toc a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;background:rgb(255 255 255/.12)}
+section{padding:56px 0;border-bottom:1px solid #e3e8f3}
+h2{font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+.lead{color:#53607a;margin:0 0 28px;max-width:680px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+.card{background:#fff;border:1px solid #e3e8f3;border-radius:var(--gp-r-lg);padding:20px}
+.card h3{margin:0 0 6px;font-size:16px}.card p{margin:0;color:#53607a;font-size:14px}
+.tile{border-radius:var(--gp-r);display:grid;place-items:center;height:170px;margin-bottom:14px}
+.tile img{max-width:80%;max-height:70%}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.dl a{font-size:13px;font-weight:700;text-decoration:none;padding:6px 10px;border-radius:8px;background:#eef3ff}
+.sw{border-radius:var(--gp-r-lg);overflow:hidden;background:#fff;border:1px solid #e3e8f3}
+.sw i{display:block;height:110px}.sw div{padding:14px 16px}.sw b{display:block}.sw code{font-size:13px;color:#53607a}
+.type{display:grid;gap:16px}
+.ty{background:#fff;border:1px solid #e3e8f3;border-radius:var(--gp-r-lg);padding:22px;display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
+.ty small{color:#53607a;display:block}
+@media (max-width:640px){.ty{grid-template-columns:1fr}}
+.plate{display:inline-block;background:#fff;border:4px solid #111;border-radius:10px;padding:6px 16px;font:800 30px/1 var(--gp-mono);letter-spacing:.06em}
+.dos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.dos ul{margin:8px 0 0;padding-left:20px}.dos li{margin:6px 0}
+.do{border-top:6px solid var(--gp-go)}.dont{border-top:6px solid var(--gp-stop)}
+.cs{display:flex;align-items:center;justify-content:center;height:200px;background:repeating-linear-gradient(45deg,#eef3ff 0 8px,#fff 8px 16px);border-radius:var(--gp-r)}
+.cs>div{padding:28px;border:2px dashed var(--gp-blue);border-radius:12px;background:#fff}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
+.motif{height:120px;border-radius:var(--gp-r);margin-bottom:14px;position:relative;overflow:hidden}
+.scan{background:var(--gp-navy)}.scan::after{content:"";position:absolute;left:10%;right:10%;height:4px;top:50%;background:var(--gp-yellow);box-shadow:0 0 18px 4px var(--gp-yellow);animation:sc 1.6s ease-in-out infinite alternate}
+@keyframes sc{from{top:20%}to{top:78%}}
+.app{display:block;text-decoration:none;color:inherit}
+.app .shot{height:160px;border-radius:var(--gp-r);margin-bottom:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+footer{padding:40px 0;color:#53607a;font-size:14px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="gp-mark" viewBox="0 0 64 64"><defs><clipPath id="gpmc"><rect width="64" height="64" rx="16"/></clipPath><pattern id="gpms" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#ffc21a"/><rect x="6" width="6" height="12" fill="#111111"/></pattern></defs><g clip-path="url(#gpmc)"><rect width="64" height="64" fill="#1450ff"/><rect y="53" width="64" height="11" fill="url(#gpms)"/></g><path fill="#ffffff" fill-rule="evenodd" d="M18 12h15.5a12.5 12.5 0 0 1 0 25H27v11h-9V12zm9 8v9h6a4.5 4.5 0 0 0 0-9z"/><circle cx="48.5" cy="15" r="3.4" fill="#ffc21a"/></symbol></svg>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="logo" href="/"><svg class="gpm" aria-hidden="true"><use href="#gp-mark"/></svg><span class="gpw">Get<b>Park</b></span></a>
+    <h1>Satu identitas, dari <span>web</span> sampai <span>palang</span>.</h1>
+    <p>Panduan ringkas supaya landing page, dashboard SCADA, dan layar di mesin gerbang GetPark terlihat dan terasa sama.</p>
+    <nav class="toc"><a href="#logo">Logo</a><a href="#warna">Warna</a><a href="#huruf">Huruf</a><a href="#motif">Motif</a><a href="#penerapan">Penerapan</a><a href="#suara">Gaya bahasa</a></nav>
+  </div>
+  <div class="gp-stripe"></div>
+</header>
+
+<main class="wrap">
+<section id="logo">
+  <h2>Logo</h2>
+  <p class="lead">Ikon "P" biru dengan titik kuning (lampu sensor) dan strip palang di dasar. Wordmark: "Get" mengikuti warna teks, "Park" biru di latar terang dan kuning di latar gelap.</p>
+  <div class="grid">
+    <div class="card"><div class="tile" style="background:#fff;border:1px solid #e3e8f3"><img src="assets/brand/getpark-logo.svg" alt="Logo GetPark"></div><h3>Logo utama</h3><p>Untuk latar putih/terang.</p><div class="dl"><a href="assets/brand/getpark-logo.svg" download>SVG</a></div></div>
+    <div class="card"><div class="tile" style="background:var(--gp-navy)"><img src="assets/brand/getpark-logo-dark.svg" alt="Logo GetPark versi gelap"></div><h3>Logo gelap</h3><p>Untuk navy, foto, dan layar mesin.</p><div class="dl"><a href="assets/brand/getpark-logo-dark.svg" download>SVG</a></div></div>
+    <div class="card"><div class="tile" style="background:#eef3ff"><img src="assets/brand/getpark-mark.svg" alt="Ikon GetPark" style="height:96px"></div><h3>Ikon</h3><p>Favicon, ikon aplikasi, stiker mesin.</p><div class="dl"><a href="assets/brand/getpark-mark.svg" download>Biru</a><a href="assets/brand/getpark-mark-navy.svg" download>Navy</a></div></div>
+    <div class="card"><div class="tile" style="background:linear-gradient(90deg,#fff 50%,#111 50%)"><img src="assets/brand/getpark-mark-mono-dark.svg" alt="" style="height:80px;margin-right:24px"><img src="assets/brand/getpark-mark-mono-white.svg" alt="" style="height:80px"></div><h3>Satu warna</h3><p>Untuk cetak satu warna, cutting sticker, grafir.</p><div class="dl"><a href="assets/brand/getpark-mark-mono-dark.svg" download>Hitam</a><a href="assets/brand/getpark-mark-mono-white.svg" download>Putih</a></div></div>
+  </div>
+  <div class="grid" style="margin-top:16px">
+    <div class="card"><div class="cs"><div><svg class="gpm" style="width:64px;height:64px;border-radius:18px" aria-hidden="true"><use href="#gp-mark"/></svg></div></div><h3>Ruang kosong</h3><p>Sisakan minimal ¼ lebar ikon di setiap sisi. Ukuran terkecil: ikon 20 px di layar, 8 mm di cetak.</p></div>
+    <div class="card"><div class="tile" style="background:#fff;border:1px solid #e3e8f3;height:200px"><svg class="gpm" style="width:120px;height:120px;border-radius:32px" aria-hidden="true"><use href="#gp-mark"/></svg></div><h3>Anatomi</h3><p>P = parkir · titik kuning = kamera/sensor yang selalu menyala · strip = palang gerbang.</p></div>
+  </div>
+</section>
+
+<section id="warna">
+  <h2>Warna</h2>
+  <p class="lead">Biru adalah warna utama. Kuning hanya untuk aksen: angka penting, tanda perhatian, dan strip palang. Hijau, merah, dan oranye khusus untuk status.</p>
+  <div class="grid">
+    <div class="sw"><i style="background:#1450ff"></i><div><b>GetPark Blue</b><code>#1450FF · --gp-blue</code></div></div>
+    <div class="sw"><i style="background:#071d6b"></i><div><b>Navy Gerbang</b><code>#071D6B · --gp-navy</code></div></div>
+    <div class="sw"><i style="background:#ffc21a"></i><div><b>Kuning Palang</b><code>#FFC21A · --gp-yellow</code></div></div>
+    <div class="sw"><i style="background:#151b27"></i><div><b>Aspal</b><code>#151B27 · --gp-asphalt</code></div></div>
+    <div class="sw"><i style="background:#12b76a"></i><div><b>Jalan (OK)</b><code>#12B76A · --gp-go</code></div></div>
+    <div class="sw"><i style="background:#f59e0b"></i><div><b>Tunggu</b><code>#F59E0B · --gp-wait</code></div></div>
+    <div class="sw"><i style="background:#f04438"></i><div><b>Berhenti (gagal)</b><code>#F04438 · --gp-stop</code></div></div>
+  </div>
+  <p class="lead" style="margin-top:28px">Warna channel pembayaran (dipakai sama di grafik dashboard dan layar mesin):</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <span class="chip" style="background:#1450ff;color:#fff">QRIS</span><span class="chip" style="background:#f5a300;color:#1a1400">e-Money Mandiri</span><span class="chip" style="background:#12b76a;color:#fff">Flazz BCA</span><span class="chip" style="background:#f04438;color:#fff">Brizzi BRI</span><span class="chip" style="background:#8b5cf6;color:#fff">TapCash BNI</span><span class="chip" style="background:#06b6d4;color:#05272d">JakCard</span><span class="chip" style="background:#ec4899;color:#fff">QR Member</span>
+  </div>
+</section>
+
+<section id="huruf">
+  <h2>Huruf</h2>
+  <p class="lead">Huruf yang ramah tapi tegas untuk semua teks. Huruf monospace untuk apa pun yang dibaca seperti mesin: plat nomor, jam, kode gerbang.</p>
+  <div class="type">
+    <div class="ty"><div><b>Plus Jakarta Sans</b><small>Judul &amp; teks · 500–800</small></div><div style="font-size:34px;font-weight:800;letter-spacing:-.02em">Parkir tanpa tiket, cukup plat nomor.</div></div>
+    <div class="ty"><div><b>JetBrains Mono</b><small>Plat, jam, ID · 700–800</small></div><div><span class="plate">G 1784 KT</span> <span style="font:800 28px var(--gp-mono);margin-left:12px">15:42:07 · OUT-1</span></div></div>
+    <div class="ty"><div><b>Noto Sans SC</b><small>Teks Mandarin</small></div><div style="font-size:28px;font-weight:700">智能停车，车牌即凭证</div></div>
+  </div>
+</section>
+
+<section id="motif">
+  <h2>Motif</h2>
+  <p class="lead">Elemen kecil yang langsung terasa "GetPark" di layar mana pun.</p>
+  <div class="grid">
+    <div class="card"><div class="motif gp-stripe"></div><h3>Strip palang</h3><p>Garis kuning-hitam 135°. Di tepi bawah layar mesin, header, dan ikon.</p></div>
+    <div class="card"><div class="motif scan"></div><h3>Garis pindai kuning</h3><p>Tanda sistem sedang membaca: plat, kartu, atau QR.</p></div>
+    <div class="card"><div class="motif" style="background:#eef3ff;display:grid;place-items:center"><span class="plate">B 7712 GTK</span></div><h3>Chip plat nomor</h3><p>Putih, bingkai hitam tebal, huruf mono. Sama di dashboard dan mesin.</p></div>
+    <div class="card"><div class="motif" style="background:#fff;border:1px solid #e3e8f3;display:flex;gap:10px;align-items:center;justify-content:center"><i style="width:56px;height:56px;border-radius:16px;background:#1450ff"></i><i style="width:56px;height:56px;border-radius:16px;background:#ffc21a"></i><i style="width:56px;height:56px;border-radius:999px;background:#12b76a"></i></div><h3>Sudut membulat</h3><p>Radius 10 / 16 / 22 px. Tombol dan status berbentuk pil.</p></div>
+  </div>
+</section>
+
+<section id="penerapan">
+  <h2>Penerapan</h2>
+  <p class="lead">Tiga tempat, satu sistem token (<code>assets/css/00-brand.css</code>).</p>
+  <div class="grid">
+    <a class="card app" href="/"><div class="shot" style="background:linear-gradient(140deg,#1450ff,#071d6b)">Landing page</div><h3>Web publik</h3><p>Biru → navy, strip palang, chip plat di hero.</p></a>
+    <a class="card app" href="/#login"><div class="shot" style="background:linear-gradient(140deg,#0b34c4,#151b27)">SCADA</div><h3>Dashboard operator</h3><p>Sidebar biru, angka &amp; plat mono, status hijau/oranye/merah.</p></a>
+    <a class="card app" href="/display"><div class="shot" style="background:var(--gp-navy);border-bottom:12px solid var(--gp-yellow)">Layar mesin</div><h3>Display gerbang</h3><p>Navy penuh, tarif kuning besar, strip palang di bawah. <code>/display?gate=IN-1</code> untuk gerbang masuk.</p></a>
+  </div>
+</section>
+
+<section id="suara">
+  <h2>Gaya bahasa</h2>
+  <p class="lead">Singkat, sopan, dan bisa dibaca dari balik kemudi dalam 2 detik.</p>
+  <div class="dos">
+    <div class="card do"><h3>Lakukan</h3><ul><li>Kalimat perintah pendek: "Tempel di reader", "Silakan masuk".</li><li>Satu pesan utama per layar, angka terbesar = yang harus dibayar.</li><li>Pakai "Anda" dan "Terima kasih".</li><li>Logo selalu di sudut kiri atas, ukuran tetap.</li></ul></div>
+    <div class="card dont"><h3>Hindari</h3><ul><li>Mengubah warna atau memutar ikon P.</li><li>Kuning sebagai warna latar besar (kecuali strip).</li><li>Istilah teknis di layar mesin ("RTSP error", "timeout 504").</li><li>Teks kecil di bawah 2,5% tinggi layar.</li></ul></div>
+  </div>
+</section>
+</main>
+<footer class="wrap">GetPark · Smart Parking · <a href="/">getpark-web.vercel.app</a></footer>
+</body>
+</html>

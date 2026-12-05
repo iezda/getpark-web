@@ -1,0 +1,19 @@
+[Unit]
+Description=GetPark gate bridge
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=getpark
+Group=dialout
+WorkingDirectory=/opt/getpark/bridge
+ExecStart=/usr/bin/node /opt/getpark/bridge/getpark-bridge.js /opt/getpark/bridge/config.json
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/opt/getpark/bridge/data /opt/getpark/bridge/members.json
+
+[Install]
+WantedBy=multi-user.target

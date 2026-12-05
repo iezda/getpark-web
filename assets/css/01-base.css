@@ -1,0 +1,45 @@
+/* GetPark · Variabel warna, tipografi, tombol dasar */
+/* VOICE: confident, friendly, industrial-clean — a product site for corporate parking operators
+   IDEA: the exit lane itself — sign-blue, barrier-yellow stripes, plate scan, tap, arm up
+   PICTURE: animated exit gate (car arrives, ANPR scans, pays, barrier lifts) in the hero
+   COLOUR and TYPE: parking-sign blue dominant, asphalt support, barrier yellow accent; Plus Jakarta Sans + Noto Sans SC
+   LAYOUT: landing → login → live dashboard, routed on #home #login #dashboard */
+:root{
+--bg:var(--ld0);--bg2:var(--ld1);--card:var(--ld2);
+--ink:var(--ld3);--mute:var(--ld4);--line:var(--ld5);
+--blue:#1450ff;--blue2:var(--ld6);--deep:var(--ld7);--yel:#ffc21a;--ok:#12b76a;--bad:#f04438;
+--asph:var(--ld8);--sky1:var(--ld9);--sky2:var(--ld10);--bld:var(--ld11);
+--sh:0 1px 2px rgb(0 0 0/.05),0 8px 28px -10px rgb(10 30 90/.18)}
+:root{--ld0:#ffffff;--ld1:#f3f6fb;--ld2:#ffffff;--ld3:#0b1220;--ld4:#5b6577;--ld5:#e2e7ef;--ld6:#0b3fd6;--ld7:#0a2fb8;--ld8:#2a303c;--ld9:#3b6bff;--ld10:#8fb0ff;--ld11:#2f5cf0;--ld12:#8a6400;--ld13:#8a6400;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not(.gp-light):not([data-theme=light]){--ld0:#070b14;--ld1:#0b1120;--ld2:#101828;--ld3:#eef2ff;--ld4:#98a4bb;--ld5:#1e293f;--ld6:#6b95ff;--ld7:#061233;--ld8:#151b27;--ld9:#0a1c4d;--ld10:#132a66;--ld11:#0e2460;--ld12:var(--yel);--ld13:var(--yel);color-scheme:dark}}
+:root[data-theme=dark]:not(.gp-light),:root.gp-dark{--ld0:#070b14;--ld1:#0b1120;--ld2:#101828;--ld3:#eef2ff;--ld4:#98a4bb;--ld5:#1e293f;--ld6:#6b95ff;--ld7:#061233;--ld8:#151b27;--ld9:#0a1c4d;--ld10:#132a66;--ld11:#0e2460;--ld12:var(--yel);--ld13:var(--yel);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:hidden}
+#prog{position:fixed;left:0;top:0;right:0;height:3px;background:linear-gradient(90deg,var(--yel),#fff);transform-origin:left;transform:scaleX(0);z-index:60;pointer-events:none}
+.mg{transition:background .2s,box-shadow .2s!important}.mg:hover{transform:none}
+.tip{position:absolute;pointer-events:none;z-index:5;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12.5px;box-shadow:0 12px 32px -8px rgb(0 0 0/.28);opacity:0;transition:opacity .15s;white-space:nowrap}
+.tip.on{opacity:1}.tip .tt{font-weight:700;margin-bottom:5px}.tip .rw{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:8px;align-items:center;padding:1px 0}.tip .rw i{height:12px;border-radius:2px}.tip .rw b{font-variant-numeric:tabular-nums;margin-left:12px}.tip .sum{border-top:1px solid var(--line);margin-top:5px;padding-top:5px}
+.cdesc{color:var(--mute);font-size:13.5px;margin-top:2px}
+body{margin:0;transition:background-color .4s,color .4s;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans","Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:lang(zh) body,:lang(zh-CN) body{font-family:"Noto Sans SC","Plus Jakarta Sans",system-ui,sans-serif}
+a{color:inherit}button,input,select{font:inherit;color:inherit}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:800}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.sub{color:var(--mute);font-size:17px;max-width:62ch;margin-top:14px}
+.view{display:none}.view.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid transparent;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.ic:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.b-yel{background:var(--yel);color:#1a1400;box-shadow:0 10px 30px -10px rgb(255 194 26/.7)}
+.b-ghost{border-color:rgb(255 255 255/.4);color:#fff}.b-ghost:hover{background:rgb(255 255 255/.1)}
+.b-blue{background:var(--blue);color:#fff}
+.b-line{border-color:var(--line);background:var(--card)}
+.ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:inline-grid;place-items:center;cursor:pointer}
+.ic svg{width:20px;height:20px}
+select.sel{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:15px;cursor:pointer}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.02em}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff;font-style:normal;font-size:20px;box-shadow:inset 0 -3px 0 var(--yel)}

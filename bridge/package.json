@@ -1,0 +1,11 @@
+{
+  "name": "getpark-bridge",
+  "version": "1.0.0",
+  "description": "GetPark gate bridge: LPR camera, gate controller, e-money reader, QR scanner, QRIS and the gate display",
+  "main": "getpark-bridge.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node getpark-bridge.js config.json", "test": "node test/flow.test.js && node test/peers.test.js" },
+  "optionalDependencies": { "serialport": "^12.0.0" }
+}

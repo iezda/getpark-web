@@ -1,0 +1,15 @@
+# Opens the gate screen full-screen on the mini PC's HDMI output (X11 desktop session).
+# Copy to ~/.config/systemd/user/ and run: systemctl --user enable --now getpark-display
+[Unit]
+Description=GetPark gate display (Chromium kiosk)
+After=graphical-session.target
+
+[Service]
+Environment=DISPLAY=:0
+ExecStartPre=/bin/sh -c 'until curl -fs http://127.0.0.1:8080/health >/dev/null; do sleep 2; done'
+ExecStart=/usr/bin/chromium --kiosk --noerrdialogs --disable-infobars --incognito --check-for-update-interval=31536000 "http://127.0.0.1:8080/display?gate=OUT-1"
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,27 @@
+/* GetPark · Halaman login */
+/* login */
+#v-login{min-height:100vh;background:var(--bg2)}
+.lg{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lgart{background:linear-gradient(160deg,var(--deep),#061233);color:#fff;padding:40px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.lgart h2{font-size:clamp(28px,3.4vw,42px);max-width:16ch}.lgart p{opacity:.8;margin-top:12px;max-width:44ch}
+.plates{position:relative;height:260px}
+.plate{position:absolute;background:#fff;color:#111;border:3px solid #111;border-radius:8px;padding:6px 14px;font:800 22px/1 ui-monospace,Consolas,monospace;letter-spacing:.08em;box-shadow:0 18px 40px -10px rgb(0 0 0/.5);animation:fl 6s ease-in-out infinite}
+.plate small{display:block;font-size:10px;text-align:right;letter-spacing:0;margin-top:3px}
+.plate:nth-child(1){left:6%;top:10%}.plate:nth-child(2){left:44%;top:40%;animation-delay:-2s;transform:rotate(-6deg)}.plate:nth-child(3){left:14%;top:66%;animation-delay:-4s}
+.plate .ok{position:absolute;right:-12px;top:-12px;width:26px;height:26px;border-radius:50%;background:var(--ok);border:3px solid #fff}
+@keyframes fl{50%{translate:0 -14px}}
+.lgf{display:grid;place-items:center;padding:32px 20px}
+.lgbox{width:min(420px,100%)}
+.lgbox h1{font-size:clamp(28px,3vw,36px);font-weight:800;margin:28px 0 8px}
+.fld{display:grid;gap:6px;margin-top:18px}
+.fld label{font-weight:600;font-size:14.5px}
+.fld input{height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+.fld input:focus{border-color:var(--blue)}
+.err{color:var(--bad);font-size:14px;min-height:22px;margin-top:10px}
+.lgrow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14.5px;gap:10px;flex-wrap:wrap}
+.lgrow label{display:flex;gap:8px;align-items:center}
+.lgrow input{width:18px;height:18px;accent-color:var(--blue)}
+.lgbox .btn{width:100%;margin-top:12px}
+.lgtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lgtop .tools{display:flex;gap:8px}
+@media(max-width:820px){.lg{grid-template-columns:minmax(0,1fr)}.lgart{display:none}}

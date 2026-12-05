@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GetPark Display</title>
+<meta name="theme-color" content="#071d6b">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@700;800&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/00-brand.css">
+<link rel="stylesheet" href="assets/css/display.css">
+</head>
+<body class="on-dark">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="gp-mark" viewBox="0 0 64 64"><defs><clipPath id="gpmc"><rect width="64" height="64" rx="16"/></clipPath><pattern id="gpms" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="12" fill="#ffc21a"/><rect x="6" width="6" height="12" fill="#111111"/></pattern></defs><g clip-path="url(#gpmc)"><rect width="64" height="64" fill="#1450ff"/><rect y="53" width="64" height="11" fill="url(#gpms)"/></g><path fill="#ffffff" fill-rule="evenodd" d="M18 12h15.5a12.5 12.5 0 0 1 0 25H27v11h-9V12zm9 8v9h6a4.5 4.5 0 0 0 0-9z"/><circle cx="48.5" cy="15" r="3.4" fill="#ffc21a"/></symbol></svg>
+
+<div class="kiosk" id="kiosk">
+  <header class="kbar">
+    <div class="kbrand"><svg class="gpm" aria-hidden="true"><use href="#gp-mark"/></svg><span class="gpw">Get<b>Park</b></span><span class="ksite" id="site"></span></div>
+    <div class="kgate" id="gate"></div>
+    <div class="kright"><span class="knet" id="net"><i></i><span></span></span><span class="kclock" id="clock"></span></div>
+  </header>
+  <div class="koff" id="offline" hidden></div>
+  <main class="kstage" id="stage" aria-live="polite"></main>
+  <footer class="kfoot">
+    <div class="kpays" id="pays"></div>
+    <div class="khelp" id="helpHint"></div>
+  </footer>
+  <div class="gp-stripe kstripe"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="assets/js/display.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* GetPark · QR member */
+/* QR member */
+.qmw{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;align-items:start}
+.qml{display:grid;gap:14px;justify-items:center}.qms{justify-content:center}
+.phone{width:280px;border-radius:38px;background:#0b1222;padding:12px;box-shadow:0 30px 60px -24px rgb(10 30 90/.55),inset 0 0 0 2px #2a3654;position:relative}
+.pnotch{position:absolute;left:50%;top:12px;translate:-50% 0;width:90px;height:22px;border-radius:0 0 14px 14px;background:#0b1222;z-index:2}
+.pscr{border-radius:28px;overflow:hidden;background:linear-gradient(180deg,#ec4899 0,#be185d 34%,#fff 34%);padding:34px 18px 16px;display:grid;gap:10px;justify-items:center;color:#0b1220}
+.pap{display:flex;justify-content:space-between;align-items:center;width:100%;color:#fff}.pap .logo{font-size:16px;color:#fff;gap:6px}.pap .logo i{width:24px;height:24px;font-size:14px;border-radius:7px;background:#fff;color:#ec4899;box-shadow:none}.pap small{opacity:.85;font-size:11px}
+.pmem{text-align:center;color:#fff}.pmem b{display:block;font-size:16px}.pmem span{font-size:12px;opacity:.85}
+.pqr{width:190px;height:190px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 14px 30px -14px rgb(0 0 0/.4)}.pqr svg,.scq svg{width:100%;height:100%;display:block}
+.pplate{font:800 18px ui-monospace,Consolas,monospace;letter-spacing:.08em;border:3px solid #111;border-radius:7px;padding:2px 12px;background:#fff}
+.pcd{display:flex;align-items:center;gap:10px}.pcd svg{width:38px;height:38px;rotate:-90deg}.pcd .bg{fill:none;stroke:#f1d4e3;stroke-width:3.5}.pcd .fg{fill:none;stroke:#ec4899;stroke-width:3.5;stroke-dasharray:97.4;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.pcd small{display:block;font-size:11px;color:#5b6577}.pcd b{font-size:15px}
+.pinfo{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.pinfo span{background:#f5f6fa;border-radius:10px;padding:7px 9px;font-size:11px;color:#5b6577}.pinfo b{display:block;font-size:13px;color:#0b1220}.pinfo b.bad{color:#f04438}
+.phint{font-size:11.5px;color:#5b6577}
+.qmr{display:grid;gap:14px}
+.scanner{border-radius:20px;background:linear-gradient(160deg,#1f2937,#0b1222);padding:14px;color:#dbe6ff;box-shadow:0 20px 40px -24px rgb(0 0 0/.6);transition:box-shadow .3s}
+.sch{display:flex;justify-content:space-between;align-items:center;gap:10px;font:700 12.5px ui-monospace,monospace;margin-bottom:10px;flex-wrap:wrap}
+.scst{display:inline-flex;align-items:center;gap:6px;color:#9fb0d4}.scst i{width:8px;height:8px;border-radius:50%;background:#3ddc97;animation:pu 1.6s infinite}
+.scwin{position:relative;height:200px;border-radius:14px;background:repeating-linear-gradient(0deg,#111827 0 3px,#0f172a 3px 6px);overflow:hidden;display:grid;place-items:center;border:2px solid #2a3654}
+.scq{width:120px;height:120px;background:#fff;border-radius:10px;padding:8px;opacity:0;transform:scale(.8);transition:opacity .3s,transform .4s}
+.scanner.scanning .scq{opacity:1;transform:none}
+.laser{position:absolute;left:8%;right:8%;height:3px;background:#f04438;box-shadow:0 0 14px 4px rgb(240 68 56/.7);top:10%;opacity:.35;animation:lz 2.4s ease-in-out infinite;z-index:2}
+.scanner.scanning .laser{opacity:1;animation-duration:.8s}
+@keyframes lz{0%,100%{top:10%}50%{top:88%}}
+.scanner.good{box-shadow:0 0 0 4px #12b76a,0 20px 40px -20px #12b76a}.scanner.badd{box-shadow:0 0 0 4px #f04438,0 20px 40px -20px #f04438}
+.qmc{align-items:flex-end}.qmc .sf{min-width:140px}
+.vsteps{display:grid;gap:8px}
+.vres{border-radius:14px;padding:0;display:grid;gap:2px}.vres.good{padding:14px 16px;background:color-mix(in srgb,#12b76a 14%,var(--card));border:1px solid #12b76a;color:var(--ink)}.vres.badd{padding:14px 16px;background:color-mix(in srgb,#f04438 12%,var(--card));border:1px solid #f04438}
+.vres b{font-size:17px}.vres.good b{color:#0e9f5c}.vres.badd b{color:#f04438}.vres span{color:var(--mute);font-size:14px}
+@media(max-width:900px){.qmw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.phone{width:250px}.pqr{width:170px;height:170px}}
+
+.pap .logo .gpm{width:24px;height:24px;border-radius:7px;box-shadow:none}.pap .gpw b{color:#fff}

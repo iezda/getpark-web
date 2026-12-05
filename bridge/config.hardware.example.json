@@ -1,0 +1,20 @@
+{
+  "site": "KITB Batang",
+  "http": { "host": "0.0.0.0", "port": 8080 },
+  "adminToken": "GANTI-token-panel-operator",
+  "lprToken": "GANTI-token-kamera",
+  "simulator": false,
+  "graceMinutes": 10,
+  "member": { "secret": "GANTI-rahasia-qr-member-min-32-karakter", "ttl": 30, "discount": 0.5, "acceptDemo": false },
+  "backend": { "url": "https://api.getpark.id/v1/site/kitb", "apiKey": "GANTI-api-key-site", "syncSeconds": 15 },
+  "gates": [
+    { "id": "IN-1", "mode": "entry",
+      "controller": { "type": "serial", "port": "/dev/serial/by-id/usb-GetPark_gate_IN-1-if00", "baud": 115200 },
+      "scanner":    { "type": "serial", "port": "/dev/serial/by-id/usb-scanner_IN-1-if00", "baud": 9600 } },
+    { "id": "OUT-1", "mode": "exit", "payTimeout": 90,
+      "controller": { "type": "serial", "port": "/dev/serial/by-id/usb-GetPark_gate_OUT-1-if00", "baud": 115200 },
+      "emoney":     { "type": "serial", "port": "/dev/ttyUSB1", "baud": 115200 },
+      "scanner":    { "type": "serial", "port": "/dev/serial/by-id/usb-scanner_OUT-1-if00", "baud": 9600 },
+      "qris":       { "type": "backend" } }
+  ]
+}
